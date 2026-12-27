@@ -1734,7 +1734,7 @@ document.querySelectorAll('a[href*="m.me/"]').forEach(function(a){
       e.preventDefault();
       var t=setTimeout(function(){window.location.href=a.href;},1200);
       window.addEventListener('pagehide',function(){clearTimeout(t);},{once:true});
-      window.location.href='fb-messenger://user/100000441439740';
+      window.location.href='fb-messenger://user-thread/100000441439740';
     }
   });
 });
