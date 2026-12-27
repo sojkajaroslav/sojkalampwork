@@ -1730,11 +1730,13 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 <script>
 document.querySelectorAll('a[href*="m.me/"]').forEach(function(a){
   a.addEventListener('click',function(e){
+    e.preventDefault();
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)){
-      e.preventDefault();
       var t=setTimeout(function(){window.location.href=a.href;},1200);
       window.addEventListener('pagehide',function(){clearTimeout(t);},{once:true});
       window.location.href='fb-messenger://user-thread/100000441439740';
+    } else {
+      window.open('https://www.facebook.com/messages/t/100000441439740','_blank','noopener');
     }
   });
 });
